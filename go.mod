@@ -1,6 +1,6 @@
 module github.com/nuclio/nuclio-sdk-go
 
-go 1.21
+go 1.25
 
 require (
 	github.com/nuclio/logger v0.0.1
@@ -9,6 +9,6 @@ require (
 
 require (
 	github.com/andybalholm/brotli v1.0.5 // indirect
-	github.com/klauspost/compress v1.17.0 // indirect
+	github.com/klauspost/compress v1.20.2 // indirect
 	github.com/valyala/bytebufferpool v1.0.0 // indirect
 )
