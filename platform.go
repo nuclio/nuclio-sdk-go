@@ -112,9 +112,9 @@ func (p *Platform) wrapResponse(response *fasthttp.Response) Response {
 	result.StatusCode = response.StatusCode()
 
 	result.Headers = make(map[string]interface{}, response.Header.Len())
-	response.Header.VisitAll(func(key, value []byte) {
+	for key, value := range response.Header.All() {
 		result.Headers[string(key)] = string(value)
-	})
+	}
 
 	result.Body = append(result.Body, response.Body()...)
 
