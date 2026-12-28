@@ -1,6 +1,6 @@
 module github.com/nuclio/nuclio-sdk-go
 
-go 1.21
+go 1.26
 
 require (
 	github.com/nuclio/logger v0.0.1

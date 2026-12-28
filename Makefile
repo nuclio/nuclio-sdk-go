@@ -14,7 +14,7 @@
 
 GOPATH ?= $(shell go env GOPATH)
 OS_NAME = $(shell uname)
-GOLANGCI_LINT_VERSION := v1.64.6
+GOLANGCI_LINT_VERSION := v2.12.1
 
 .PHONY: fmt
 fmt:
