@@ -23,18 +23,18 @@ import (
 )
 
 // ErrUnsupported is returned when an unsupported interface on the event is called
-var ErrUnsupported = errors.New("Event does not support this interface")
+var ErrUnsupported = errors.New("event does not support this interface")
 
 // ErrTypeConversion is returned when a type conversion for headers / fields fails
-var ErrTypeConversion = errors.New("Cannot convert to this type")
+var ErrTypeConversion = errors.New("cannot convert to this type")
 
 // TriggerInfoProvider provides information about the trigger in which this event originated
 type TriggerInfoProvider interface {
 
-	// GetClass gets the class of source (sync, async, etc)
+	// GetClass gets the class of source (sync, async, etc.)
 	GetClass() string
 
-	// GetKind gets specific kind of source (http, rabbit mq, etc)
+	// GetKind gets specific kind of source (http, rabbit mq, etc.)
 	GetKind() string
 
 	// GetName get given name of trigger
@@ -53,7 +53,7 @@ type Event interface {
 	// SetTriggerInfoProvider sets the information about the trigger who triggered this event
 	SetTriggerInfoProvider(TriggerInfoProvider)
 
-	// GetTriggerInfo retruns a trigger info provider
+	// GetTriggerInfo returns a trigger info provider
 	GetTriggerInfo() TriggerInfoProvider
 
 	// GetContentType returns the content type of the body
@@ -176,12 +176,12 @@ func (ae *AbstractEvent) GetBodyObject() interface{} {
 }
 
 // GetHeader returns the header by name as an interface{}
-func (ae *AbstractEvent) GetHeader(key string) interface{} {
+func (ae *AbstractEvent) GetHeader(_ string) interface{} {
 	return nil
 }
 
 // GetHeaderByteSlice returns the header by name as a byte slice
-func (ae *AbstractEvent) GetHeaderByteSlice(key string) []byte {
+func (ae *AbstractEvent) GetHeaderByteSlice(_ string) []byte {
 	return ae.emptyByteArray
 }
 
@@ -236,22 +236,22 @@ func (ae *AbstractEvent) GetMethod() string {
 }
 
 // GetField returns the field by name as an interface{}
-func (ae *AbstractEvent) GetField(key string) interface{} {
+func (ae *AbstractEvent) GetField(_ string) interface{} {
 	return nil
 }
 
 // GetFieldByteSlice returns the field by name as a byte slice
-func (ae *AbstractEvent) GetFieldByteSlice(key string) []byte {
+func (ae *AbstractEvent) GetFieldByteSlice(_ string) []byte {
 	return nil
 }
 
 // GetFieldString returns the field by name as a string
-func (ae *AbstractEvent) GetFieldString(key string) string {
+func (ae *AbstractEvent) GetFieldString(_ string) string {
 	return ""
 }
 
 // GetFieldInt returns the field by name as an integer
-func (ae *AbstractEvent) GetFieldInt(key string) (int, error) {
+func (ae *AbstractEvent) GetFieldInt(_ string) (int, error) {
 	return 0, ErrUnsupported
 }
 
