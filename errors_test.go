@@ -62,7 +62,7 @@ func TestGetWrapByStatusCode(t *testing.T) {
 func TestInterface(t *testing.T) {
 
 	// Check that WithStatusCode implements error interface
-	var err error = NewErrNotFound("missing page")
+	err := NewErrNotFound("missing page")
 
 	if err == nil {
 		t.Fatal("nil error")
