@@ -41,6 +41,16 @@ type TriggerInfoProvider interface {
 	GetName() string
 }
 
+// AuthInfo holds the identity of a caller that the platform authenticated before the event reached the function
+type AuthInfo struct {
+
+	// Issuer is the name of the trusted issuer that authenticated the caller
+	Issuer string
+
+	// Identity is the caller's identity as asserted by the issuer
+	Identity string
+}
+
 // Event allows access to the concrete event
 type Event interface {
 
@@ -130,6 +140,9 @@ type Event interface {
 
 	// GetTopic returns the topic of the event
 	GetTopic() string
+
+	// GetAuthInfo returns the verified identity of the caller, or nil when the event was not authenticated
+	GetAuthInfo() *AuthInfo
 }
 
 // AbstractEvent provides a base implementation of an event
@@ -298,4 +311,9 @@ func (ae *AbstractEvent) GetOffset() int {
 // GetTopic returns the topic of the event
 func (ae *AbstractEvent) GetTopic() string {
 	return ""
+}
+
+// GetAuthInfo returns the verified identity of the caller, or nil when the event was not authenticated
+func (ae *AbstractEvent) GetAuthInfo() *AuthInfo {
+	return nil
 }
